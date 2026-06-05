@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maison Abelane — Marketing Proposal</title>
+<title>Maison Abelane · Marketing Proposal</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -313,6 +313,43 @@
     margin-top: 0.75rem;
   }
 
+
+  /* SECTION BRIDGE */
+  .section-bridge {
+    background: var(--cream);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2.5rem 3rem 3rem;
+    border-top: 0.5px solid rgba(184,150,90,0.15);
+  }
+  .bridge-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .bridge-link:hover { opacity: 0.7; }
+  .bridge-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .bridge-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bounceDown 1.8s ease-in-out infinite;
+  }
+  @keyframes bounceDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
   /* PRINT */
   @media print {
     nav { display: none; }
@@ -335,7 +372,7 @@
 <body>
 
 <nav>
-  <div class="nav-logo">Maison Abelane — Marketing Proposal</div>
+  <div class="nav-logo">Maison Abelane · Marketing Proposal</div>
   <div class="nav-links">
     <a href="#diagnosis">Diagnosis</a>
     <a href="#gaps">Gaps</a>
@@ -360,7 +397,7 @@
   <div class="hero-content">
     <div class="hero-eyebrow">Confidential Marketing Proposal · 2026</div>
     <h1>Your brand is<br>beautiful.<br><em>No one sees it.</em></h1>
-    <p class="hero-sub">A full digital marketing strategy for Maison Abelane Polyclinic — built to make you the most visible premium clinic in Dubai within 90 days.</p>
+    <p class="hero-sub">A full digital marketing strategy for Maison Abelane Polyclinic, built to make you the most visible premium clinic in Dubai within 90 days.</p>
     <div class="hero-meta">
       <div class="hero-stat">
         <div class="hero-stat-num">0/10</div>
@@ -386,13 +423,13 @@
     <div class="slide-num">01</div>
     <div class="slide-label">The Diagnosis</div>
     <h2>The digital gap<br><em>between your brand and your competition</em></h2>
-    <p class="slide-body">Maison Abelane has everything a premium clinic needs — DHA licensing, a curated aesthetic, media coverage in Vogue and Bazaar, and a new branch opening at Azizi Riviera. What it lacks is the digital engine to make people actually find it, trust it, and book.</p>
+    <p class="slide-body">Maison Abelane has everything a premium clinic needs: DHA licensing, a curated aesthetic, media coverage in Vogue and Bazaar, and a new branch opening at Azizi Riviera. What it lacks is the digital engine to make people actually find it, trust it, and book.</p>
 
     <div class="diag-grid">
       <div class="diag-cell">
         <div class="diag-score score-red">2/10</div>
         <div class="diag-title">SEO Score</div>
-        <div class="diag-desc">Zero ranking for high-intent Dubai searches. Blog shows "Loading..." — not functional. No keyword strategy, no backlinks.</div>
+        <div class="diag-desc">Zero ranking for high-intent Dubai searches. Blog shows "Loading..." not functional. No keyword strategy, no backlinks.</div>
       </div>
       <div class="diag-cell">
         <div class="diag-score score-amber">4/10</div>
@@ -446,7 +483,7 @@
         <div class="gap-tag-col"><span class="gap-tag tag-high">High</span></div>
         <div class="gap-content">
           <h4>No paid advertising campaigns</h4>
-          <p>Dubai's aesthetic clinic market is heavily driven by Meta Ads and Google Ads targeting premium expat and medical tourism audiences. No campaigns are running, no retargeting pixels are in place, and no launch campaign exists for the new Azizi Riviera branch — a critical missed opportunity.</p>
+          <p>Dubai's aesthetic clinic market is heavily driven by Meta Ads and Google Ads targeting premium expat and medical tourism audiences. No campaigns are running, no retargeting pixels are in place, and no launch campaign exists for the new Azizi Riviera branch, a critical missed opportunity.</p>
         </div>
       </div>
       <div class="gap-item">
@@ -467,12 +504,26 @@
         <div class="gap-tag-col"><span class="gap-tag tag-opp">Opportunity</span></div>
         <div class="gap-content">
           <h4>Untapped French-speaking community</h4>
-          <p>Dubai has a significant French and French-speaking North African community. The French name "Maison Abelane" is an untapped competitive advantage — no competitor owns this positioning. A bilingual content strategy (FR/EN) could capture this audience entirely.</p>
+          <p>Dubai has a significant French and French-speaking North African community. The French name "Maison Abelane" is an untapped competitive advantage. No competitor owns this positioning. A bilingual content strategy (FR/EN) could capture this audience entirely.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+
+<!-- TRANSITION BRIDGE -->
+<div class="section-bridge">
+  <a href="https://wa.me/971528076282?text=Bonjour%20!%20Je%20suis%20int%C3%A9ress%C3%A9%20par%20vos%20services%20et%20j'aimerais%20en%20savoir%20plus.%20Pourriez-vous%20m'envoyer%20davantage%20d'informations%20%3F%20Merci%20!" target="_blank" class="bridge-link">
+    <span class="bridge-text">Read more &amp; contact us</span>
+    <span class="bridge-arrow">
+      <svg width="18" height="24" viewBox="0 0 18 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="9" y1="0" x2="9" y2="18" stroke="#B8965A" stroke-width="0.8"/>
+        <polyline points="3,13 9,20 15,13" fill="none" stroke="#B8965A" stroke-width="0.8"/>
+      </svg>
+    </span>
+  </a>
+</div>
 
 <!-- CONTACT / CLOSE -->
 <div id="contact" class="close-section">
@@ -482,7 +533,7 @@
     <div class="agency-tagline">Your growth partner in Dubai</div>
 
     <h2>Ready to close<br><em>the gap?</em></h2>
-    <p class="close-body">The strategy is in place. The gaps are identified. All that remains is the decision to act — before your competitors do.</p>
+    <p class="close-body">The strategy is in place. The gaps are identified. All that remains is the decision to act, before your competitors do.</p>
 
     <div class="contact-cta-wrap">
       <div class="contact-divider"><span>Get in touch</span></div>
