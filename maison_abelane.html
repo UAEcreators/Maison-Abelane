@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Abelane — Marketing Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #B8965A;
+    --gold-light: #D4B07A;
+    --gold-pale: #F5EDD8;
+    --gold-dark: #7A5F30;
+    --ink: #1A1410;
+    --ink-mid: #4A3B2A;
+    --ink-soft: #7A6B58;
+    --cream: #FAF6F0;
+    --cream-dark: #F0E8DC;
+    --white: #FFFFFF;
+    --red-signal: #C84B31;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(250,246,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid rgba(184,150,90,0.3);
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; letter-spacing: 0.12em; color: var(--gold-dark); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* SECTIONS */
+  section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 7rem 3rem 4rem; max-width: 1100px; margin: 0 auto; }
+
+  /* HERO */
+  .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-start; padding: 0; max-width: none; overflow: hidden; }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1A1410 0%, #2E2018 50%, #1A1410 100%);
+    z-index: 0;
+  }
+  .hero-grain {
+    position: absolute; inset: 0; z-index: 1; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  .hero-line {
+    position: absolute; left: 3rem; top: 0; bottom: 0;
+    width: 0.5px; background: linear-gradient(to bottom, transparent, rgba(184,150,90,0.6), transparent);
+    z-index: 2;
+  }
+  .hero-content { position: relative; z-index: 3; max-width: 900px; margin: 0 auto; width: 100%; padding: 4rem 3rem 5rem; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+  .hero-eyebrow::before { content: ''; display: block; width: 2.5rem; height: 0.5px; background: var(--gold); }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 300; line-height: 1.05; color: var(--white); margin-bottom: 0.5rem; }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub { font-size: 1rem; color: rgba(255,255,255,0.5); margin-top: 1.5rem; max-width: 480px; line-height: 1.7; font-weight: 300; }
+  .hero-meta { display: flex; gap: 3rem; margin-top: 3rem; }
+  .hero-stat { }
+  .hero-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--gold); }
+  .hero-stat-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: 2px; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 0.75rem; margin-top: 3rem; padding: 0.875rem 2rem; background: var(--gold); color: var(--ink); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; align-self: flex-start; width: auto; }
+  .hero-cta:hover { background: var(--gold-light); }
+  .hero-scroll { position: absolute; bottom: 2.5rem; right: 3rem; z-index: 3; display: flex; align-items: center; gap: 0.75rem; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+  .hero-scroll-line { width: 2rem; height: 0.5px; background: rgba(255,255,255,0.2); }
+
+  /* SLIDE */
+  .slide { border-top: 0.5px solid rgba(184,150,90,0.2); padding-top: 5rem; }
+  .slide-num { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 300; color: rgba(184,150,90,0.12); line-height: 1; margin-bottom: 0.25rem; }
+  .slide-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .slide h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.2; margin-bottom: 2rem; color: var(--ink); }
+  .slide h2 em { font-style: italic; color: var(--gold-dark); }
+  .slide-body { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.8; max-width: 640px; }
+
+  /* DIAGNOSIS GRID */
+  .diag-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(184,150,90,0.15); margin-top: 2.5rem; }
+  .diag-cell { background: var(--cream); padding: 1.5rem 1.75rem; }
+  .diag-score { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; line-height: 1; }
+  .score-red { color: #C84B31; }
+  .score-amber { color: #B8965A; }
+  .diag-title { font-size: 0.8rem; font-weight: 500; color: var(--ink); margin: 0.5rem 0 0.4rem; }
+  .diag-desc { font-size: 0.75rem; color: var(--ink-soft); line-height: 1.6; }
+
+  /* GAP LIST */
+  .gap-item { display: flex; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 0.5px solid rgba(184,150,90,0.15); align-items: flex-start; }
+  .gap-item:first-child { border-top: 0.5px solid rgba(184,150,90,0.15); }
+  .gap-tag-col { flex-shrink: 0; width: 80px; }
+  .gap-tag { display: inline-block; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border: 0.5px solid; }
+  .tag-critical { border-color: #C84B31; color: #C84B31; }
+  .tag-high { border-color: var(--gold); color: var(--gold-dark); }
+  .tag-opp { border-color: #3B6D11; color: #3B6D11; }
+  .gap-content h4 { font-size: 0.9rem; font-weight: 500; color: var(--ink); margin-bottom: 0.35rem; }
+  .gap-content p { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.6; }
+
+  /* CLOSE / CONTACT */
+  .close-section {
+    background: var(--ink);
+    color: var(--white);
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 3rem;
+    max-width: none;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .close-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(184,150,90,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .close-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--white);
+    position: relative;
+  }
+  .close-section h2 em { font-style: italic; color: var(--gold-light); }
+  .close-body {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.35);
+    margin-top: 1.5rem;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  /* CONTACT BUTTON */
+  .contact-cta-wrap {
+    margin-top: 3rem;
+    position: relative;
+  }
+  .contact-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .contact-divider::before,
+  .contact-divider::after {
+    content: '';
+    display: block;
+    width: 4rem;
+    height: 0.5px;
+    background: rgba(184,150,90,0.3);
+  }
+  .contact-divider span {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(184,150,90,0.5);
+  }
+
+  .contact-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    text-decoration: none;
+    cursor: default;
+  }
+
+  .contact-btn-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2.5rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    cursor: pointer;
+    border: none;
+  }
+  .contact-btn-main:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .contact-details-panel {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid rgba(184,150,90,0.45);
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .contact-detail-item {
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+    border-right: 1px solid rgba(184,150,90,0.3);
+    position: relative;
+    background: rgba(255,255,255,0.03);
+    transition: background 0.2s;
+  }
+  .contact-detail-item:hover { background: rgba(184,150,90,0.07); }
+  .contact-detail-item:last-child { border-right: none; }
+  .contact-detail-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.65rem;
+    display: block;
+  }
+  .contact-detail-value {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color 0.2s;
+    display: block;
+    font-weight: 400;
+  }
+  .contact-detail-value:hover { color: var(--gold-light); }
+
+  .agency-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.25rem;
+  }
+  .agency-tagline {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    margin-bottom: 2rem;
+  }
+
+
+  @media print {
+    nav { display: none; }
+    .hero { min-height: auto; page-break-after: always; }
+    section { page-break-inside: avoid; }
+  }
+
+  /* WATERMARK */
+  .hero-watermark {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    width: 100%;
+    padding: 6rem 3rem 1.75rem;
+    border-bottom: 0.5px solid rgba(184,150,90,0.2);
+  }
+  .wm-logo-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    gap: 0;
+  }
+  .wm-digital {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 300;
+    color: rgba(255,255,255,0.82);
+    letter-spacing: 0.02em;
+    display: block;
+  }
+  .wm-uae-creators {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 300;
+    color: rgba(184,150,90,0.9);
+    letter-spacing: 0.02em;
+    display: block;
+  }
+  .wm-uae-creators em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .wm-tagline {
+    font-size: clamp(0.55rem, 1vw, 0.68rem);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 0.75rem;
+  }
+
+  /* PRINT */
+  @media print {
+    nav { display: none; }
+    .hero { min-height: auto; page-break-after: always; }
+    section { page-break-inside: avoid; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 6rem 1.5rem 3rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-meta { gap: 1.5rem; flex-wrap: wrap; }
+    .diag-grid { grid-template-columns: 1fr; }
+    .close-section { padding: 4rem 1.5rem; }
+    .wm-digital, .wm-uae-creators { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Maison Abelane — Marketing Proposal</div>
+  <div class="nav-links">
+    <a href="#diagnosis">Diagnosis</a>
+    <a href="#gaps">Gaps</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-line"></div>
+
+  <!-- WATERMARK LOGO -->
+  <div class="hero-watermark">
+    <div class="wm-logo-text">
+      <span class="wm-digital">Digital</span>
+      <span class="wm-uae-creators"><em>UAE</em> creators</span>
+    </div>
+    <div class="wm-tagline">Photographer &nbsp;·&nbsp; Video Maker &nbsp;·&nbsp; Digital Marketer &nbsp;·&nbsp; Web &amp; App Creator</div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Confidential Marketing Proposal · 2026</div>
+    <h1>Your brand is<br>beautiful.<br><em>No one sees it.</em></h1>
+    <p class="hero-sub">A full digital marketing strategy for Maison Abelane Polyclinic — built to make you the most visible premium clinic in Dubai within 90 days.</p>
+    <div class="hero-meta">
+      <div class="hero-stat">
+        <div class="hero-stat-num">0/10</div>
+        <div class="hero-stat-label">TikTok presence</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">2/10</div>
+        <div class="hero-stat-label">SEO score</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">90</div>
+        <div class="hero-stat-label">Days to change that</div>
+      </div>
+    </div>
+    <a class="hero-cta" href="https://wa.me/971528076282?text=Bonjour%20!%20Je%20suis%20int%C3%A9ress%C3%A9%20par%20vos%20services%20et%20j'aimerais%20en%20savoir%20plus.%20Pourriez-vous%20m'envoyer%20davantage%20d'informations%20%3F%20Merci%20!" target="_blank">See the full analysis ↓</a>
+  </div>
+  <div class="hero-scroll"><span class="hero-scroll-line"></span>Scroll to explore</div>
+</div>
+
+<!-- SLIDE 01: DIAGNOSIS -->
+<section id="diagnosis" class="slide">
+  <div style="max-width:1100px;margin:0 auto;width:100%;">
+    <div class="slide-num">01</div>
+    <div class="slide-label">The Diagnosis</div>
+    <h2>The digital gap<br><em>between your brand and your competition</em></h2>
+    <p class="slide-body">Maison Abelane has everything a premium clinic needs — DHA licensing, a curated aesthetic, media coverage in Vogue and Bazaar, and a new branch opening at Azizi Riviera. What it lacks is the digital engine to make people actually find it, trust it, and book.</p>
+
+    <div class="diag-grid">
+      <div class="diag-cell">
+        <div class="diag-score score-red">2/10</div>
+        <div class="diag-title">SEO Score</div>
+        <div class="diag-desc">Zero ranking for high-intent Dubai searches. Blog shows "Loading..." — not functional. No keyword strategy, no backlinks.</div>
+      </div>
+      <div class="diag-cell">
+        <div class="diag-score score-amber">4/10</div>
+        <div class="diag-title">Social Media</div>
+        <div class="diag-desc">Instagram exists but lacks a consistent visual identity, editorial calendar, and Reels strategy. No TikTok, no YouTube.</div>
+      </div>
+      <div class="diag-cell">
+        <div class="diag-score score-red">1/10</div>
+        <div class="diag-title">Paid Advertising</div>
+        <div class="diag-desc">Zero Meta Ads, zero Google Ads. No retargeting, no geo-targeted campaigns, no launch campaign for the new branch.</div>
+      </div>
+      <div class="diag-cell">
+        <div class="diag-score score-red">0/10</div>
+        <div class="diag-title">TikTok / YouTube</div>
+        <div class="diag-desc">No presence whatsoever on the two fastest-growing patient acquisition channels in Dubai's aesthetic market.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 02: CRITICAL GAPS -->
+<section id="gaps" class="slide">
+  <div style="max-width:1100px;margin:0 auto;width:100%;">
+    <div class="slide-num">02</div>
+    <div class="slide-label">Critical Gaps</div>
+    <h2>What is being<br><em>left on the table</em></h2>
+
+    <div style="margin-top: 2rem;">
+      <div class="gap-item">
+        <div class="gap-tag-col"><span class="gap-tag tag-critical">Critical</span></div>
+        <div class="gap-content">
+          <h4>Zero TikTok &amp; YouTube presence</h4>
+          <p>Dubai is one of the most active TikTok markets globally. Competitors like Rere Polyclinic and Aesthetic CC (31K+ followers) generate thousands of organic views through before/after content, doctor day-in-life videos, and beauty education. Maison Abelane does not exist on these platforms.</p>
+        </div>
+      </div>
+      <div class="gap-item">
+        <div class="gap-tag-col"><span class="gap-tag tag-critical">Critical</span></div>
+        <div class="gap-content">
+          <h4>Invisible on Google Search</h4>
+          <p>No ranking for "aesthetic clinic Dubai", "botox Dubai", "dermatology Azizi Riviera", or any high-intent search term. The blog section is non-functional. Without content and keyword strategy, the clinic is invisible to patients actively searching for services.</p>
+        </div>
+      </div>
+      <div class="gap-item">
+        <div class="gap-tag-col"><span class="gap-tag tag-critical">Critical</span></div>
+        <div class="gap-content">
+          <h4>Google Business Profile under-optimized</h4>
+          <p>Listed under a different name ("Maison Abelane &amp; DrAlaa Polyclinic"), missing photos, no regular posts, no active review generation strategy. Only one patient testimonial is visible on the entire website. This is the first touchpoint for any potential patient.</p>
+        </div>
+      </div>
+      <div class="gap-item">
+        <div class="gap-tag-col"><span class="gap-tag tag-high">High</span></div>
+        <div class="gap-content">
+          <h4>No paid advertising campaigns</h4>
+          <p>Dubai's aesthetic clinic market is heavily driven by Meta Ads and Google Ads targeting premium expat and medical tourism audiences. No campaigns are running, no retargeting pixels are in place, and no launch campaign exists for the new Azizi Riviera branch — a critical missed opportunity.</p>
+        </div>
+      </div>
+      <div class="gap-item">
+        <div class="gap-tag-col"><span class="gap-tag tag-high">High</span></div>
+        <div class="gap-content">
+          <h4>No influencer strategy</h4>
+          <p>Despite displaying logos of Vogue, Bazaar, and Cosmopolitan on the website, no active influencer collaborations are visible on social media. In Dubai, micro and macro beauty influencers are the #1 patient acquisition channel for premium aesthetic clinics.</p>
+        </div>
+      </div>
+      <div class="gap-item">
+        <div class="gap-tag-col"><span class="gap-tag tag-high">High</span></div>
+        <div class="gap-content">
+          <h4>No CRM, email, or WhatsApp automation</h4>
+          <p>The WhatsApp button exists but is purely reactive. No appointment reminders, no seasonal promotions, no patient re-engagement flows. The patient journey has too much friction: discover → search contact → message → wait for reply. Every extra step loses potential bookings.</p>
+        </div>
+      </div>
+      <div class="gap-item">
+        <div class="gap-tag-col"><span class="gap-tag tag-opp">Opportunity</span></div>
+        <div class="gap-content">
+          <h4>Untapped French-speaking community</h4>
+          <p>Dubai has a significant French and French-speaking North African community. The French name "Maison Abelane" is an untapped competitive advantage — no competitor owns this positioning. A bilingual content strategy (FR/EN) could capture this audience entirely.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / CLOSE -->
+<div id="contact" class="close-section">
+  <div style="position:relative;z-index:1;">
+
+    <div class="agency-name">Digital UAE Creators</div>
+    <div class="agency-tagline">Your growth partner in Dubai</div>
+
+    <h2>Ready to close<br><em>the gap?</em></h2>
+    <p class="close-body">The strategy is in place. The gaps are identified. All that remains is the decision to act — before your competitors do.</p>
+
+    <div class="contact-cta-wrap">
+      <div class="contact-divider"><span>Get in touch</span></div>
+
+      <a class="contact-btn-main" href="mailto:contact@digitaluaecreators.com">
+        ✉ &nbsp; Request the Full Proposal
+      </a>
+
+      <div class="contact-details-panel">
+        <div class="contact-detail-item">
+          <span class="contact-detail-label">Email</span>
+          <a href="mailto:contact@digitaluaecreators.com" class="contact-detail-value">contact@digitaluaecreators.com</a>
+        </div>
+        <div class="contact-detail-item">
+          <span class="contact-detail-label">Website</span>
+          <a href="https://digitaluaecreators.com" target="_blank" class="contact-detail-value">digitaluaecreators.com</a>
+        </div>
+        <div class="contact-detail-item">
+          <span class="contact-detail-label">WhatsApp / Phone</span>
+          <a href="https://wa.me/971528076282" target="_blank" class="contact-detail-value">+971 52 807 6282</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
